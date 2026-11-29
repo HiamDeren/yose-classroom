@@ -70,6 +70,8 @@ YOSE.addLesson({
 
      warmup: { q: "Câu hỏi khởi động?", a: "Câu trả lời → …", vi: "Dịch" },
 
+     structures: [{ group: "CAUSE", en: "mẫu câu", usage: "…", ex: "ví dụ 1", exs: ["ví dụ 2"] }]  // group, exs: tùy chọn
+
      sections: [   // các mục riêng, hiện sau phần Từ vựng
        // Mọi mục đều thêm được: keys: [{ k: "TRUE", t: "…" }] (ô giải thích khóa đáp án),
        //   passage: "đoạn văn đọc hiểu", passageTitle: "…", note: "ghi chú cuối mục (xuống dòng bằng \n)"

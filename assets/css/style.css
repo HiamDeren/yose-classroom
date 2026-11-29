@@ -477,6 +477,10 @@ a.lesson-card:hover { transform: translateY(-2px); border-color: var(--brand); }
 .struct > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .struct-en { font-weight: 600; font-size: 16.5px; }
 .struct-use { color: var(--muted); }
+.struct-group { margin-top: 10px; }
+.struct-group:first-child { margin-top: 0; }
+.struct-group h3 { margin: 0; font-size: 14px; letter-spacing: .06em; color: var(--brand-ink); }
+.struct .ex .ex-en + .ex-en { margin-top: 4px; }
 .slot { display: inline-block; padding: 0 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: .92em; }
 .sym { color: var(--brand-ink); font-weight: 800; }
 
@@ -820,6 +824,7 @@ strong .vocab-link:hover { text-decoration-style: solid; }
 
 .hw-fixrow { display: flex; align-items: center; gap: 8px; padding-left: 32px; flex-wrap: wrap; }
 .hw-fixrow .hw-in { flex: 1 1 220px; max-width: 420px; }
+.hw-fixrow .hw-in-wide { flex: 1 1 260px; max-width: none; }
 
 .hw-order-list { display: grid; gap: 8px; }
 .hw-sent { display: flex; align-items: flex-start; gap: 12px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); font-size: 15px; color: var(--ink); }

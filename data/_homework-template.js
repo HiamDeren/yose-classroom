@@ -9,6 +9,7 @@
      gap     – điền từ (dùng ___ cho chỗ trống); có thể thêm bank (khung từ gợi ý), hint (từ gốc), who (người nói)
      error   – sửa lỗi sai: học viên gõ phần đã sửa; fixed = cả câu đúng (gõ cả câu cũng được tính đúng)
      order   – sắp xếp câu (a = chuỗi chữ cái đúng thứ tự, vd "BEDFAC")
+     rewrite – viết lại câu: { q, hint: "because of", a: ["đáp án 1", "đáp án 2"] } (bỏ qua dấu phẩy, hoa/thường)
      tf      – đúng / sai (a: true hoặc false); thêm labels: ["TRUE","FALSE","NOT GIVEN"]
                (hoặc nhãn phân loại bất kỳ) thì a là một nhãn, vd a: "NOT GIVEN";
                label: "T / F / NG" đổi tên hiện ở thanh mục lục; passage: "…" hiện đoạn văn trên bài

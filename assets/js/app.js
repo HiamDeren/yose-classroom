@@ -98,7 +98,7 @@
     (l.structures || []).forEach((s, i) => {
       structures.push(Object.assign({}, s, {
         id: "b" + l.id + "-s" + i, lesson: l,
-        _t: norm([s.en, s.usage, s.ex, s.exVi].join(" "))
+        _t: norm([s.en, s.usage, s.ex, s.exVi, ...(s.exs || []), s.group].join(" "))
       }));
     });
     (l.grammar || []).forEach((g, gi) => {
@@ -873,15 +873,19 @@
       ${(l.structures || []).length ? `<section class="lsec" id="sec-structures">
         <div class="lsec-head"><h2>Cấu trúc câu</h2></div>
         ${l.structuresIntro ? `<p class="muted">${esc(l.structuresIntro)}</p>` : ""}
-        <ol class="struct-list">${l.structures.map((s, i) => `
+        <ol class="struct-list">${(() => { let gPrev = null, k = 0; return l.structures.map((s) => {
+          let head = "";
+          if (s.group && s.group !== gPrev) { gPrev = s.group; k = 0; head = `<li class="struct-group"><h3>${esc(s.group)}</h3></li>`; }
+          k++;
+          return head + `
           <li class="struct">
-            <span class="struct-n">${i + 1}</span>
+            <span class="struct-n">${k}</span>
             <div>
               <p class="struct-en">${fmtPattern(s.en)} ${speakBtn(s.en, "Nghe mẫu câu")}</p>
               ${s.usage ? `<p class="struct-use">${esc(s.usage)}</p>` : ""}
-              ${s.ex ? `<div class="ex"><p class="ex-en">${rich(s.ex)} ${speakBtn(s.ex, "Nghe câu ví dụ")}</p>${s.exVi ? `<p class="ex-vi">${esc(s.exVi)}</p>` : ""}</div>` : ""}
+              ${s.ex ? `<div class="ex"><p class="ex-en">${rich(s.ex)} ${speakBtn(s.ex, "Nghe câu ví dụ")}</p>${s.exVi ? `<p class="ex-vi">${esc(s.exVi)}</p>` : ""}${(s.exs || []).map((x) => `<p class="ex-en">${rich(x)} ${speakBtn(x, "Nghe câu ví dụ")}</p>`).join("")}</div>` : ""}
             </div>
-          </li>`).join("")}
+          </li>`; }).join(""); })()}
         </ol>
       </section>` : ""}
 
@@ -1201,7 +1205,7 @@
   const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   const HW_TYPES = {
     match: "Nối", mcq: "Trắc nghiệm", gap: "Điền từ", error: "Sửa lỗi sai",
-    order: "Sắp xếp", tf: "Đúng / Sai", writing: "Viết / Nói"
+    order: "Sắp xếp", tf: "Đúng / Sai", writing: "Viết / Nói", rewrite: "Viết lại câu"
   };
   const hwGraded = (ex) => ex.type !== "writing";
   const hwCount = (ex) => !hwGraded(ex) ? 0 : ex.type === "order" ? 1 : ex.items.filter((it) => it.a !== undefined).length;
@@ -1227,6 +1231,10 @@
     if (ex.type === "tf") {
       return `<div class="hw-item hw-row" data-i="${i}">${n}<span class="hw-q-inline">${qBlank(it.q)}</span>
         <span class="hw-tf">${ex.labels ? ex.labels.map((b) => `<button type="button" data-tf="${esc(b)}">${esc(b)}</button>`).join("") : `<button type="button" data-tf="T">True</button><button type="button" data-tf="F">False</button>`}</span>${fb}</div>`;
+    }
+    if (ex.type === "rewrite") {
+      return `<div class="hw-item" data-i="${i}"><p class="hw-q">${n}${rich(it.q)}${it.hint ? ` <span class="hw-hint">(${esc(it.hint)})</span>` : ""}</p>
+        <p class="hw-fixrow"><span class="muted small">Viết lại:</span><input class="q-in hw-in hw-in-wide" type="text" data-in autocomplete="off" spellcheck="false" aria-label="Câu ${num}: viết lại"></p>${fb}</div>`;
     }
     if (ex.type === "error") {
       return `<div class="hw-item" data-i="${i}"><p class="hw-q">${n}${rich(it.q)}</p>
@@ -1320,6 +1328,7 @@
       if (ex.type === "match") return v === it.a;
       if (ex.type === "mcq") return +v === it.a;
       if (ex.type === "tf") return v === tfKey(ex, it);
+      if (ex.type === "rewrite") { const loose = (x) => normAns(x).replace(/[,;]/g, " ").replace(/\s+/g, " ").trim(); return it.a.some((a) => loose(a) === loose(v)); }
       const n = normAns(v);
       return it.a.some((a) => normAns(a) === n) || (!!it.fixed && normAns(it.fixed) === n);
     };
@@ -1376,7 +1385,7 @@
         if (reveal) setFb(fb, "shown", `<b>Đáp án: ${esc(answerText(ex, it))}</b>${why}`);
         else if (good) setFb(fb, "ok", `<b>✓ Đúng</b>${why}`);
         else if (v === "") setFb(fb, "unanswered", "Chưa làm câu này.");
-        else setFb(fb, "bad", "<b>✗ Sai</b> — thử lại hoặc bấm “Xem đáp án”.");
+        else setFb(fb, "bad", ex.type === "rewrite" ? "<b>✗ Chưa khớp đáp án gợi ý</b> — kiểm tra lại, hoặc bấm “Xem đáp án” để so sánh (câu khác cách viết vẫn có thể đúng)." : "<b>✗ Sai</b> — thử lại hoặc bấm “Xem đáp án”.");
       });
       if (reveal) save();
       showScore(ei, ok, total);
@@ -1502,7 +1511,9 @@
   function fmtPattern(s) {
     return rich(s)
       .replace(/\[([^\]]+)\]/g, '<span class="slot">$1</span>')
-      .replace(/\b(S|V|N|noun|reason|frequency)\b(?=[\s.,+…)]|$)/g, '<span class="sym">$1</span>');
+      .replace(/\b(S|V|N)\b(?=[\s.,+…)]|$)/g, '<span class="sym">$1</span>')
+      // "noun / reason / frequency" chỉ là chỗ trống khi đứng sau "+" hoặc "/" (tránh tô nhầm "One reason is that")
+      .replace(/([+/]\s*)(noun|reason|frequency)\b/g, '$1<span class="sym">$2</span>');
   }
 
   function renderNotFound() {
