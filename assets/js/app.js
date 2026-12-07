@@ -466,6 +466,50 @@
     if (dd && dd.open && (!dd.contains(e.target) || e.target.closest(".menu-item"))) dd.open = false;
   });
 
+  // Trên điện thoại: "Buổi học" mở bảng chọn dạng bottom sheet (cuộn được, ô bấm lớn)
+  const lessonSheet = document.createElement("div");
+  lessonSheet.className = "lsheet";
+  lessonSheet.id = "lessonSheet";
+  lessonSheet.hidden = true;
+  lessonSheet.innerHTML = `<div class="lsheet-backdrop" data-close></div>
+    <div class="lsheet-panel" role="dialog" aria-modal="true" aria-labelledby="lsheetTitle">
+      <div class="lsheet-head">
+        <span class="lsheet-grip" aria-hidden="true"></span>
+        <h2 id="lsheetTitle">Chọn buổi học</h2>
+        <button type="button" class="icon-btn lsheet-close" data-close aria-label="Đóng">${ICON.x}</button>
+      </div>
+      <div class="lsheet-grid">${lessons.map((l) => l.comingSoon
+        ? `<span class="ltile is-disabled"><span class="ltile-no">${l.id}</span><span class="ltile-t"><b>Buổi ${l.id}</b><small>${soonLabel(l)}</small></span></span>`
+        : `<a class="ltile" href="#/buoi/${l.id}" data-nav="lesson-${l.id}"><span class="ltile-no">${l.id}</span><span class="ltile-t"><b>Buổi ${l.id}</b><small>${esc(l.title)}</small></span></a>`).join("")}
+      </div>
+    </div>`;
+  document.body.appendChild(lessonSheet);
+  const mobileNav = matchMedia("(max-width: 640px)");
+  function openLessonSheet() {
+    lessonSheet.hidden = false;
+    document.body.classList.add("no-scroll");
+    requestAnimationFrame(() => {
+      lessonSheet.classList.add("open");
+      const cur = $(".ltile.active", lessonSheet);
+      if (cur) cur.scrollIntoView({ block: "center" });
+    });
+  }
+  function closeLessonSheet() {
+    if (lessonSheet.hidden) return;
+    lessonSheet.classList.remove("open");
+    lessonSheet.hidden = true;
+    if (palette.hidden) document.body.classList.remove("no-scroll");
+  }
+  $("#navLessons summary").addEventListener("click", (e) => {
+    if (!mobileNav.matches) return;
+    e.preventDefault();
+    openLessonSheet();
+  });
+  lessonSheet.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close], a.ltile")) closeLessonSheet();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLessonSheet(); });
+
   // phát âm / chuyển mục — dùng ủy quyền sự kiện
   document.addEventListener("click", (e) => {
     const ft = e.target.closest("[data-frame-tab]");
@@ -525,6 +569,7 @@
     trackView(path);
     closePalette();
     document.body.classList.remove("sheet-open");
+    closeLessonSheet();
     let m;
     if (path === "/") { setNav("home"); renderHome(); window.scrollTo(0, 0); }
     else if (path === "/tu-dien") { setNav("dict"); renderDict(params); window.scrollTo(0, 0); }

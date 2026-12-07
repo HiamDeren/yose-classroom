@@ -35,7 +35,9 @@ data/
   lesson-11.js   ← Job – Work – Career P1
   lesson-12.js   ← Job – Work – Career P2
   lesson-13.js   ← The Environment
-  homework-01…13.js ← bài tập từng buổi
+  lesson-14.js   ← No recap (không có tài liệu)
+  lesson-15.js   ← Describing People
+  homework-01…15.js ← bài tập từng buổi
   _homework-template.js ← mẫu để tạo bài tập
   _template.js   ← mẫu để tạo buổi mới
 ```
