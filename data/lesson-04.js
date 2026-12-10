@@ -2,7 +2,7 @@
    **chữ đậm** = từ/cụm được nhấn mạnh trên lớp */
 YOSE.addLesson({
   id: 4,
-  title: "Shopping",
+  title: "Shopping P1",
   titleVi: "Mua sắm",
   topic: "Mua sắm",
   summary:

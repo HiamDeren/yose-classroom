@@ -25,9 +25,9 @@ data/
   lesson-01.js   ← Hometown
   lesson-02.js   ← Healthy and Unhealthy Habits
   lesson-03.js   ← Describing a Trip
-  lesson-04.js   ← Shopping
-  lesson-05.js   ← Shopping (Part 2)
-  lesson-06.js   ← Shopping (Part 3) & Giving Directions
+  lesson-04.js   ← Shopping P1
+  lesson-05.js   ← Shopping P2
+  lesson-06.js   ← Shopping P3 & Giving Directions
   lesson-07.js   ← Festival & Celebration
   lesson-08.js   ← No recap (không có tài liệu)
   lesson-09.js   ← Technology
@@ -36,8 +36,9 @@ data/
   lesson-12.js   ← Job – Work – Career P2
   lesson-13.js   ← The Environment
   lesson-14.js   ← No recap (không có tài liệu)
-  lesson-15.js   ← Describing People
-  homework-01…15.js ← bài tập từng buổi
+  lesson-15.js   ← Describing People P1
+  lesson-16.js   ← Describing People P2
+  homework-01…16.js ← bài tập từng buổi
   _homework-template.js ← mẫu để tạo bài tập
   _template.js   ← mẫu để tạo buổi mới
 ```

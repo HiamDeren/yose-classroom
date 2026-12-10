@@ -1,8 +1,8 @@
-/* Buổi 15 — Describing People
+/* Buổi 15 — Describing People P1
    **chữ đậm** = từ/cụm được nhấn mạnh trên lớp */
 YOSE.addLesson({
   id: 15,
-  title: "Describing People",
+  title: "Describing People P1",
   titleVi: "Miêu tả một người: ngoại hình – mối quan hệ – tính cách",
   topic: "Miêu tả người",
   summary:

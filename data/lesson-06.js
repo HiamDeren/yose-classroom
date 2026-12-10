@@ -1,8 +1,8 @@
-/* Buổi 6 — Shopping (Part 3): Returns & after-sales, online vs in person, Have you ever…?, Giving directions
+/* Buổi 6 — Shopping P3: Returns & after-sales, online vs in person, Have you ever…?, Giving directions
    **chữ đậm** = từ/cụm được nhấn mạnh trên lớp */
 YOSE.addLesson({
   id: 6,
-  title: "Shopping (Part 3) & Giving Directions",
+  title: "Shopping P3 & Giving Directions",
   titleVi: "Đổi trả, chọn mua online hay trực tiếp & chỉ đường",
   topic: "Mua sắm",
   summary:

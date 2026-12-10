@@ -1,8 +1,8 @@
-/* Buổi 5 — Shopping (Part 2): Good & bad shopping experiences, online vs in person
+/* Buổi 5 — Shopping P2: Good & bad shopping experiences, online vs in person
    **chữ đậm** = từ/cụm được nhấn mạnh trên lớp */
 YOSE.addLesson({
   id: 5,
-  title: "Shopping (Part 2)",
+  title: "Shopping P2",
   titleVi: "Trải nghiệm mua sắm tốt/tệ & mua online hay trực tiếp",
   topic: "Mua sắm",
   summary:

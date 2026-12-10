@@ -1,4 +1,4 @@
-/* Bài tập Buổi 15 — theo tài liệu "Lesson 15 – Describing People" (có đáp án) */
+/* Bài tập Buổi 15 — theo tài liệu "Lesson 15 – Describing People P1" (có đáp án) */
 YOSE.addHomework(15, [
   {
     type: "match",
