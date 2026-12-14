@@ -38,7 +38,8 @@ data/
   lesson-14.js   ← No recap (không có tài liệu)
   lesson-15.js   ← Describing People P1
   lesson-16.js   ← Describing People P2
-  homework-01…16.js ← bài tập từng buổi
+  lesson-17.js   ← Movies
+  homework-01…17.js ← bài tập từng buổi
   _homework-template.js ← mẫu để tạo bài tập
   _template.js   ← mẫu để tạo buổi mới
 ```
