@@ -1,4 +1,4 @@
-/* Bài tập Buổi 17 — theo tài liệu "Lesson 17 – Movies" (có đáp án) */
+/* Bài tập Buổi 17 — theo tài liệu "Lesson 17 – Movies P1" (có đáp án) */
 YOSE.addHomework(17, [
   {
     type: "match",

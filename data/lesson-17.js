@@ -1,8 +1,8 @@
-/* Buổi 17 — Movies
+/* Buổi 17 — Movies P1
    **chữ đậm** = từ/cụm được nhấn mạnh trên lớp */
 YOSE.addLesson({
   id: 17,
-  title: "Movies",
+  title: "Movies P1",
   titleVi: "Phim ảnh: nêu quan điểm, lợi ích – tác hại và thể loại phim",
   topic: "Phim ảnh",
   summary:
